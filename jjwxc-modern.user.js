@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         晋江文学城手机版·现代化界面改造
 // @namespace    https://wap.jjwxc.net/
-// @version      1.4.3
+// @version      1.4.4
 // @description  现代化改造 wap/m.jjwxc.net：卡片化界面、深色模式（跟随系统/手动浅色/深色）、章节列表优化；可选去除 APP、反馈、高级搜索、千字收益榜、晋江论坛、小书喵悦读、本书霸王票读者排行、评论区、收藏支持安利栏、打开App引导图等入口；支持解除复制/右键限制、自定义悬浮按钮透明度；支持每日自动签到一次（登录后自动完成，可手动签到）。
 // @author       WorkBuddy
 // @license      MIT
@@ -458,7 +458,11 @@
 
     var SIGN_STORE_KEY = 'jjjSignState';
     var SIGN_URL_PC = 'https://my.jjwxc.net/backend/signin.php';
-    var SIGN_URL_WAP = 'https://wap.jjwxc.net/my/signIn';   /* 正确端点：signIn（抓包证实），JSON 响应（wap/m 共用） */
+    /* 签到端点：动态取当前页域名，确保 cookie 同源发送 */
+    function getSignUrlWap() {
+        try { return location.protocol + '//' + location.host + '/my/signIn'; }
+        catch (e) { return 'https://wap.jjwxc.net/my/signIn'; }
+    }
 
     function getCookie(name) {
         try {
@@ -560,7 +564,7 @@
      * 正确端点（抓包证实）：GET /my/signIn（注意大小写）+ Referer /my/signinIndex
      *   + X-Requested-With: XMLHttpRequest，返回 JSON：code=200 签到成功（含
      *   signdays 连续天数 / coins 月石），重复签到也返回 code=200 + "当天已经签到"
-     * wap 登录态（sid）：GM_xmlhttpRequest 直连本域 /my/signIn（TM 自动带 cookie）
+     * wap/m 登录态（sid）：优先用 fetch 同域请求（浏览器自动带当前站 cookie）；
      * PC 登录态（readerid+ubuntu）：走 PC 接口 my.jjwxc.net/backend/signin.php
      */
     function requestSign(cb) {
@@ -578,30 +582,16 @@
             });
             return;
         }
-        if (typeof GM_xmlhttpRequest === 'function') {
-            GM_xmlhttpRequest({
-                method: 'GET',
-                url: SIGN_URL_WAP + '?autoSign=' + Date.now(),
-                timeout: 15000,
-                headers: {
-                    'Referer': 'https://wap.jjwxc.net/my/signinIndex',
-                    'X-Requested-With': 'XMLHttpRequest'
-                },
-                onload: function (res) {
-                    verifySignResponse(res.finalUrl || '', res.responseText || '', cb);
-                },
-                onerror: function () { cb({ ok: false, msg: '网络错误，签到请求失败' }); },
-                ontimeout: function () { cb({ ok: false, msg: '签到请求超时' }); }
-            });
-            return;
-        }
+        /* wap/m 站点：优先 fetch 同域请求（确保 sid cookie 被发送） */
         if (typeof fetch === 'function') {
-            fetch(SIGN_URL_WAP + '?autoSign=' + Date.now(), {
+            var signUrl = getSignUrlWap() + '?autoSign=' + Date.now();
+            fetch(signUrl, {
                 method: 'GET',
                 credentials: 'include',
                 redirect: 'follow',
                 headers: {
-                    'X-Requested-With': 'XMLHttpRequest'
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Referer': location.protocol + '//' + location.host + '/my/signinIndex'
                 }
             }).then(function (res) {
                 var finalUrl = res.redirected ? (res.url || '') : '';
@@ -610,6 +600,24 @@
                 });
             }).catch(function () {
                 cb({ ok: false, msg: '网络错误，签到请求失败' });
+            });
+            return;
+        }
+        /* 兜底：GM_xmlhttpRequest（部分老旧脚本管理器不支持 fetch） */
+        if (typeof GM_xmlhttpRequest === 'function') {
+            GM_xmlhttpRequest({
+                method: 'GET',
+                url: getSignUrlWap() + '?autoSign=' + Date.now(),
+                timeout: 15000,
+                headers: {
+                    'Referer': location.protocol + '//' + location.host + '/my/signinIndex',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                onload: function (res) {
+                    verifySignResponse(res.finalUrl || '', res.responseText || '', cb);
+                },
+                onerror: function () { cb({ ok: false, msg: '网络错误，签到请求失败' }); },
+                ontimeout: function () { cb({ ok: false, msg: '签到请求超时' }); }
             });
             return;
         }

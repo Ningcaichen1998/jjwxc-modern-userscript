@@ -2,7 +2,7 @@
 
 一个油猴脚本（UserScript），为晋江文学城手机版（[wap.jjwxc.net](https://wap.jjwxc.net/) / [m.jjwxc.net](https://m.jjwxc.net/)）带来现代化界面，并支持自定义隐藏不需要的页面元素，附带每日自动签到。
 
-**当前版本：v1.4.3**（更新日志见文末）
+**当前版本：v1.4.4**（更新日志见文末）
 
 ## ✨ 功能特性
 
@@ -84,6 +84,10 @@
 - 移动端：Kiwi Browser、Via 浏览器等支持用户脚本的浏览器（每日签到已在手机端实测通过 ✅）
 
 ## 📝 更新日志
+
+### v1.4.4（2026-12-26）
+- **修复自动签到失效问题**：将签到请求 URL 从硬编码 `wap.jjwxc.net` 改为动态取当前页域名，避免 m.jjwxc.net 页面访问 wap 接口时 cookie 丢失；同时调整请求顺序为 fetch 优先（同域携带 sid cookie），GM_xmlhttpRequest 兜底
+- `@updateURL` 和 `@downloadURL` 保持 jsDelivr 加速源不变
 
 ### v1.4.3（2026-12-26）
 - **新增 `m.jjwxc.net` 移动端适配**：脚本现在同时支持 `wap.jjwxc.net` 和 `m.jjwxc.net` 两个手机版域名，DOM 结构与页面元素完全兼容
