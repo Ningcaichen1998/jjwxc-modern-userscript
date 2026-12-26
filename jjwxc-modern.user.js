@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         晋江文学城手机版·现代化界面改造
 // @namespace    https://wap.jjwxc.net/
-// @version      1.4.2
-// @description  现代化改造 wap.jjwxc.net：卡片化界面、深色模式（跟随系统/手动浅色/深色）、章节列表优化；可选去除 APP、反馈、高级搜索、千字收益榜、晋江论坛、小书喵悦读、本书霸王票读者排行、评论区、收藏支持安利栏、打开App引导图等入口；支持解除复制/右键限制、自定义悬浮按钮透明度；支持每日自动签到一次（登录后自动完成，可手动签到）。
+// @version      1.4.3
+// @description  现代化改造 wap/m.jjwxc.net：卡片化界面、深色模式（跟随系统/手动浅色/深色）、章节列表优化；可选去除 APP、反馈、高级搜索、千字收益榜、晋江论坛、小书喵悦读、本书霸王票读者排行、评论区、收藏支持安利栏、打开App引导图等入口；支持解除复制/右键限制、自定义悬浮按钮透明度；支持每日自动签到一次（登录后自动完成，可手动签到）。
 // @author       WorkBuddy
 // @license      MIT
 // @downloadURL  https://cdn.jsdelivr.net/gh/Ningcaichen1998/jjwxc-modern-userscript@main/jjwxc-modern.user.js
@@ -10,6 +10,8 @@
 // @supportURL   https://github.com/Ningcaichen1998/jjwxc-modern-userscript
 // @match        https://wap.jjwxc.net/*
 // @match        http://wap.jjwxc.net/*
+// @match        https://m.jjwxc.net/*
+// @match        http://m.jjwxc.net/*
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
@@ -456,7 +458,7 @@
 
     var SIGN_STORE_KEY = 'jjjSignState';
     var SIGN_URL_PC = 'https://my.jjwxc.net/backend/signin.php';
-    var SIGN_URL_WAP = 'https://wap.jjwxc.net/my/signIn';   /* 正确端点：signIn（抓包证实），JSON 响应 */
+    var SIGN_URL_WAP = 'https://wap.jjwxc.net/my/signIn';   /* 正确端点：signIn（抓包证实），JSON 响应（wap/m 共用） */
 
     function getCookie(name) {
         try {

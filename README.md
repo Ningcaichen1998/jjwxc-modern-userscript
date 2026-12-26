@@ -1,8 +1,8 @@
 # 晋江文学城手机版 · 现代化界面改造
 
-一个油猴脚本（UserScript），为 [晋江文学城手机版](https://wap.jjwxc.net/) 带来现代化界面，并支持自定义隐藏不需要的页面元素，附带每日自动签到。
+一个油猴脚本（UserScript），为晋江文学城手机版（[wap.jjwxc.net](https://wap.jjwxc.net/) / [m.jjwxc.net](https://m.jjwxc.net/)）带来现代化界面，并支持自定义隐藏不需要的页面元素，附带每日自动签到。
 
-**当前版本：v1.4.2**（更新日志见文末）
+**当前版本：v1.4.3**（更新日志见文末）
 
 ## ✨ 功能特性
 
@@ -67,7 +67,7 @@
    > jsDelivr 各节点同步新版本可能有数分钟延迟；急用最新版可用「GitHub 反代镜像」或「GitHub 直链」。
    > 若上述链接均无法访问，可下载仓库中的 `jjwxc-modern.user.js`，在 Tampermonkey 中新建脚本粘贴保存。
 
-3. 打开 [wap.jjwxc.net](https://wap.jjwxc.net/)，页面右下角出现 ⚙️ 悬浮按钮即安装成功
+3. 打开 [wap.jjwxc.net](https://wap.jjwxc.net/) 或 [m.jjwxc.net](https://m.jjwxc.net/)，页面右下角出现 ⚙️ 悬浮按钮即安装成功
 
 ## 🚀 使用
 
@@ -84,6 +84,10 @@
 - 移动端：Kiwi Browser、Via 浏览器等支持用户脚本的浏览器（每日签到已在手机端实测通过 ✅）
 
 ## 📝 更新日志
+
+### v1.4.3（2026-12-26）
+- **新增 `m.jjwxc.net` 移动端适配**：脚本现在同时支持 `wap.jjwxc.net` 和 `m.jjwxc.net` 两个手机版域名，DOM 结构与页面元素完全兼容
+- `@match` 规则扩展至 `m.jjwxc.net/*`（含 https/http），签到功能通过 wap.jjwxc.net 接口实现（两子域名共享登录态与 cookie）
 
 ### v1.4.2（2026-11-20）
 - **修复签到请求未真正执行的问题**：此前请求打到 `/my/signinIndex`（签到日历展示页），并非签到动作本身
