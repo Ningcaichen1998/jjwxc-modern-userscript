@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         晋江文学城手机版·现代化界面改造
 // @namespace    https://wap.jjwxc.net/
-// @version      1.4.5
+// @version      1.4.6
 // @description  现代化改造 wap/m.jjwxc.net：卡片化界面、深色模式（跟随系统/手动浅色/深色）、章节列表优化；可选去除 APP、反馈、高级搜索、千字收益榜、晋江论坛、小书喵悦读、本书霸王票读者排行、评论区、收藏支持安利栏、打开App引导图等入口；支持解除复制/右键限制、自定义悬浮按钮透明度；支持每日自动签到一次（登录后自动完成，可手动签到）。
 // @author       WorkBuddy
 // @license      MIT
@@ -375,9 +375,10 @@
         },
         /* 文章状态：详情页 /book2/xxx 的「状态：已签约/连载/xxx字」行 */
         rmStatus: function () {
-            var lis = document.querySelectorAll('li');
+            var lis = document.querySelectorAll('#left > li, #info li, .module li');
             for (var i = 0; i < lis.length; i++) {
-                if (/^状态[：:]/.test(lis[i].textContent.trim())) {
+                var t = lis[i].textContent.replace(/\s/g, '');
+                if (t.indexOf('状态：') === 0 || t.indexOf('状态:') === 0) {
                     lis[i].remove();
                 }
             }
