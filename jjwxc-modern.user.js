@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         晋江文学城手机版·现代化界面改造
 // @namespace    https://wap.jjwxc.net/
-// @version      1.4.4
+// @version      1.4.5
 // @description  现代化改造 wap/m.jjwxc.net：卡片化界面、深色模式（跟随系统/手动浅色/深色）、章节列表优化；可选去除 APP、反馈、高级搜索、千字收益榜、晋江论坛、小书喵悦读、本书霸王票读者排行、评论区、收藏支持安利栏、打开App引导图等入口；支持解除复制/右键限制、自定义悬浮按钮透明度；支持每日自动签到一次（登录后自动完成，可手动签到）。
 // @author       WorkBuddy
 // @license      MIT
@@ -44,6 +44,7 @@
         rmComment:   true,   // 去除 评论区
         rmActionBar: true,   // 去除 收藏支持安利栏
         rmOpenApp:   true,   // 去除 open_app_img（打开App引导图）
+        rmStatus:    false,  // 去除 文章状态（已签约/连载/xxx字）
         autoSign:    true,   // 每日自动签到（每天最多一次）
         signSilent:  false   // 签到成功时不弹提示（静默模式）
     };
@@ -370,6 +371,15 @@
             var imgs = document.querySelectorAll('img.open_app_img, img[data-launche-app-url]');
             for (var i = 0; i < imgs.length; i++) {
                 imgs[i].remove();
+            }
+        },
+        /* 文章状态：详情页 /book2/xxx 的「状态：已签约/连载/xxx字」行 */
+        rmStatus: function () {
+            var lis = document.querySelectorAll('li');
+            for (var i = 0; i < lis.length; i++) {
+                if (/^状态[：:]/.test(lis[i].textContent.trim())) {
+                    lis[i].remove();
+                }
             }
         }
     };
@@ -768,6 +778,7 @@
         { key: 'rmComment',   label: '评论区',             desc: '阅读页评论表单 + 最新评论列表' },
         { key: 'rmActionBar', label: '收藏支持安利栏',     desc: '收藏/霸王票/营养液/空投月石/书评/安利/书签/分享' },
         { key: 'rmOpenApp',   label: '打开App引导图',      desc: '详情页作者信息区的 open_app_img 竖条图' },
+        { key: 'rmStatus',    label: '文章状态',             desc: '详情页的「状态：已签约/连载/xxx字」行' },
         { sec: '每日签到' },
         { key: 'autoSign',    label: '每日自动签到',        desc: '打开晋江页面即自动签到，每天最多一次' },
         { key: 'signSilent',  label: '签到成功静默',        desc: '开启后签到成功不弹提示' },
